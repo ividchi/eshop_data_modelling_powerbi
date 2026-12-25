@@ -4,25 +4,8 @@ An end-to-end Power BI project for a multi-store e-commerce business. It combine
 
 <!-- If this was a course or guided project, add one line here crediting the source. -->
 
-![CEO Dashboard](docs/ceo_dashboard.jpg)
+![CEO Dashboard](docs/ceo_dashboard.pgn)
 
----
-
-## Table of Contents
-
-1. [Project Overview](#project-overview)
-2. [Business Questions](#business-questions)
-3. [Tools & Technologies](#tools--technologies)
-4. [Data Model](#data-model)
-5. [Key Measures](#key-measures)
-6. [Report Pages](#report-pages)
-7. [Insights](#insights)
-8. [Repository Structure](#repository-structure)
-9. [How to Open the Project](#how-to-open-the-project)
-10. [Skills Demonstrated](#skills-demonstrated)
-11. [Contact](#contact)
-
----
 
 ## Project Overview
 
@@ -81,7 +64,7 @@ The model has **seven tables** linked by one-to-many relationships.
 - `dates`, `products`, `customers` and `stores` each connect to `sales` (one to many).
 - `customers` and `stores` also connect to `website_sessions` (one to many).
 
-![Data Model](files/data_model.jpg)
+![Data Model](files/data_model.pgn)
 
 ---
 
@@ -112,7 +95,7 @@ A one-page summary for executives:
 - **Session Durations by Store:** total session time by nearest store
 - **Population Drilldown:** population by country (Canada, USA and Mexico)
 
-![CEO Dashboard](files/ceo_dashboard.jpg)
+![CEO Dashboard](files/ceo_dashboard.pgn)
 
 ---
 
