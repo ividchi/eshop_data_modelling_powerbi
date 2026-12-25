@@ -64,7 +64,7 @@ The model has **seven tables** linked by one-to-many relationships.
 - `dates`, `products`, `customers` and `stores` each connect to `sales` (one to many).
 - `customers` and `stores` also connect to `website_sessions` (one to many).
 
-![Data Model](files/data_model.pgn)
+![Data Model](files/data_model.png)
 
 ---
 
