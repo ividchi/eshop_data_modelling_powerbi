@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["customers","website_sessions","sales","dates","products","stores","geographies"]
+
+ref table customers
+ref table DateTableTemplate_df7bfd29-6a59-4642-ac81-0831f9326455
+ref table LocalDateTable_82a99cd0-1a58-481d-b6dc-937b4cfae029
+ref table website_sessions
+ref table LocalDateTable_5a4a911f-6add-4abb-8672-fd1f8c001f92
+ref table sales
+ref table dates
+ref table LocalDateTable_39e628cc-a2c1-47d8-a988-daf245d71bbb
+ref table products
+ref table stores
+ref table LocalDateTable_678700c7-41a3-4b9c-a86e-7803053e7b72
+ref table geographies
+
+ref cultureInfo en-US
+

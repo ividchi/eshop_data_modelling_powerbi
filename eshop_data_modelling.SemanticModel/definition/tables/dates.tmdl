@@ -1,0 +1,73 @@
+table dates
+	lineageTag: b1e16cc9-4d00-4c87-85e6-b6102111c2bb
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 33e57337-6019-4ea1-bcb4-8d94f93a7070
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0100bf3e-72b6-4ff6-aa5e-1953d47c7f43
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 8d023795-828b-4944-8fa3-affaa9c73f81
+			defaultHierarchy: LocalDateTable_39e628cc-a2c1-47d8-a988-daf245d71bbb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_month
+		dataType: int64
+		formatString: 0
+		lineageTag: d1994a94-9ec1-4593-b54e-b578eb958677
+		summarizeBy: sum
+		sourceColumn: date_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 1561727f-ca5b-4bf8-a714-27279bd260b5
+		summarizeBy: sum
+		sourceColumn: date_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_weekday
+		dataType: string
+		lineageTag: 8f4e56c1-6335-4b56-a53b-cbb3df9ae3d0
+		summarizeBy: none
+		sourceColumn: date_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_week
+		dataType: int64
+		formatString: 0
+		lineageTag: ae67c9db-0878-475c-a259-77e500498625
+		summarizeBy: sum
+		sourceColumn: date_week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dates = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\cross\powerBI_Projects\dates.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"date_id", Int64.Type}, {"date", type date}, {"date_month", Int64.Type}, {"date_day", Int64.Type}, {"date_weekday", type text}, {"date_week", Int64.Type}})
+				in
+				  #"Changed column type"
+

@@ -1,0 +1,150 @@
+table sales
+	lineageTag: 2d787b41-bc5d-455d-ad52-e6dd701d9458
+
+	measure total_revenue = SUM(sales[discounted_price])
+		lineageTag: 87168998-46d0-4357-b13a-1cb8c24b0899
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_units_sold = SUM(sales[sale_quantity])
+		formatString: 0
+		lineageTag: 975724be-6557-4fda-afc3-cdbe3adf9720
+
+	measure discounted_revenue = ```
+			
+			SUMX(
+			    sales, sales[total_units_sold] * sales[total_revenue]
+			) 
+			```
+		lineageTag: 78867ed3-cf9b-42d8-878e-ecf2dcfcceb5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure revenue_in_feb = ```
+			
+			 CALCULATE(
+			    sales[total_revenue],
+			    dates[date] >= DATE(2025,02,01),
+			    dates[date] <= DATE(2025,02,28)
+			 )
+			```
+		lineageTag: 79bc1bc0-6469-4456-a19f-9221bdde7095
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sale_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 08299798-4616-4e6a-a20c-633af790c23d
+		summarizeBy: sum
+		sourceColumn: sale_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1449046d-60b5-4e87-af12-d39ea3da271a
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 907de7b6-8ebf-4d67-93f0-02b7c9a059b5
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cde36042-5c7d-494a-b5a9-56327c93a5e4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6752236b-3627-4818-88d7-000fe68d8f34
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 54eafdc9-ee51-43ff-946b-ff3c8205c256
+		summarizeBy: sum
+		sourceColumn: sale_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_discount
+		dataType: double
+		lineageTag: 8588a805-ac1f-427c-8b1c-37bc1c32e9c0
+		summarizeBy: sum
+		sourceColumn: sale_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price = sales[sale_quantity] * RELATED(products[product_list_price])
+		lineageTag: 44083bd2-67fc-491c-a7de-b5b84a679dc1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discounted_price = sales[price] *( 1 - sales[sale_discount])
+		lineageTag: c789217a-1268-4150-9d2d-6d4db9adebba
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bulk_order = IF(sales[sale_quantity] > 3, "TRUE", "FALSE")
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 709ab9b8-2615-424d-9a12-0abeee7104ca
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_size =
+			
+			SWITCH(
+			   TRUE,
+			   sales[discounted_price] < 100, "Tiny",
+			   sales[discounted_price] < 200, "Mid",
+			   "Massive"
+			)
+		lineageTag: 5c6ecb5c-1fc2-4735-8fcd-32f7219b2299
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\cross\powerBI_Projects\sales.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"sale_id", Int64.Type}, {"date_id", Int64.Type}, {"customer_id", Int64.Type}, {"product_id", Int64.Type}, {"store_id", Int64.Type}, {"sale_quantity", Int64.Type}, {"sale_discount", type number}}),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type", {"sale_id"})
+				in
+				  #"Removed duplicates"
+
+	annotation PBI_ResultType = Table
+

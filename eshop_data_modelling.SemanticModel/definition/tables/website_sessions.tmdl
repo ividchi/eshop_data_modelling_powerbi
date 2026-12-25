@@ -1,0 +1,151 @@
+table website_sessions
+	lineageTag: b89c6d58-d5a2-4f94-9494-69f43922bc44
+
+	measure session_quality_score_avg_scaled = ```
+			
+			 INT(
+			    AVERAGEX(
+			        website_sessions,
+			        website_sessions[session_quality_score] * 100
+			    )
+			 ) 
+			```
+		lineageTag: 616a1548-7038-4f05-aa11-e7e3e216db08
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure target_quality_score = 50
+		formatString: 0
+		lineageTag: e3a3b218-2812-4a0b-a013-fac75c594d58
+
+	measure max_quality_score = 100
+		formatString: 0
+		lineageTag: 45af375c-1568-4bdf-80f0-c53e73a53b49
+
+	column session_id
+		dataType: string
+		lineageTag: a6667c10-80d3-4009-be60-5794f5c178e4
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a017e3e-b2d5-445e-9991-b61b2878d05f
+		summarizeBy: none
+		sourceColumn: session_date
+
+		variation Variation
+			isDefault
+			relationship: 010f66d0-eb43-4b13-9838-7bd1c7550873
+			defaultHierarchy: LocalDateTable_5a4a911f-6add-4abb-8672-fd1f8c001f92.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 462805ff-4b0d-4ee3-a781-30108fd3b210
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 032bd80b-5c87-457e-b990-680ea72e5480
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_type
+		dataType: string
+		lineageTag: 5d474bae-d41e-48b9-b0c4-3a08716d21df
+		summarizeBy: none
+		sourceColumn: device_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_purchase_made
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0d23bd8e-f96b-46ad-9f5d-a8e2effac579
+		summarizeBy: none
+		sourceColumn: session_purchase_made
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_duration_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe0240b-0c5d-47ed-9e68-ba233722a5ca
+		summarizeBy: sum
+		sourceColumn: session_duration_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_pages_visited
+		dataType: int64
+		formatString: 0
+		lineageTag: 76664e49-3586-464a-aee2-75420404c682
+		summarizeBy: sum
+		sourceColumn: session_pages_visited
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_quality_score
+		dataType: double
+		lineageTag: ab1dcedc-d7ae-4ff4-aff3-20570a34d5bc
+		summarizeBy: sum
+		sourceColumn: session_quality_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column browser
+		dataType: string
+		lineageTag: 303288f7-f12d-44cd-82f6-3945ff98cee4
+		summarizeBy: none
+		sourceColumn: browser
+
+		annotation SummarizationSetBy = Automatic
+
+	column os
+		dataType: string
+		lineageTag: 64e0ed94-1ffb-4753-9dc5-4733cad65616
+		summarizeBy: none
+		sourceColumn: os
+
+		annotation SummarizationSetBy = Automatic
+
+	column os_on_device
+		dataType: string
+		lineageTag: 04ec50c4-de3d-4658-be01-34e5dd2398ec
+		summarizeBy: none
+		sourceColumn: os_on_device
+
+		annotation SummarizationSetBy = Automatic
+
+	partition website_sessions = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\cross\powerBI_Projects\website_sessions.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"session_id", type text}, {"session_date", type date}, {"customer_id", Int64.Type}, {"store_id", Int64.Type}, {"device_type", type text}, {"browser_os", type text}, {"session_purchase_made", type logical}, {"session_duration_minutes", Int64.Type}, {"session_pages_visited", Int64.Type}, {"session_quality_score", type number}}),
+				  #"Split column by delimiter" = Table.SplitColumn(#"Changed column type", "browser_os", Splitter.SplitTextByDelimiter("|"), {"browser_os.1", "browser_os.2"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Split column by delimiter", {{"browser_os.1", "browser"}, {"browser_os.2", "os"}}),
+				  #"Inserted merged column" = Table.AddColumn(#"Renamed columns", "os_on_device", each Text.Combine({[os], [device_type]}, " on "), type text),
+				  #"Replaced value" = Table.ReplaceValue(#"Inserted merged column", null, 0.5, Replacer.ReplaceValue, {"session_quality_score"})
+				in
+				  #"Replaced value"
+
+	annotation PBI_ResultType = Table
+

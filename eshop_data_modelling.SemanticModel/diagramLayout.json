@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 16.799999237060547,
+        "y": 236.80000305175781
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 682,
+            "y": 0
+          },
+          "nodeIndex": "customers",
+          "nodeLineageTag": "65909728-0b3c-4a1b-a5ec-7d81ed675a67",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 938.59999847412109,
+            "y": 269
+          },
+          "nodeIndex": "website_sessions",
+          "nodeLineageTag": "b89c6d58-d5a2-4f94-9494-69f43922bc44",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 343,
+            "y": 265
+          },
+          "nodeIndex": "sales",
+          "nodeLineageTag": "2d787b41-bc5d-455d-ad52-e6dd701d9458",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 18,
+            "y": 0
+          },
+          "nodeIndex": "dates",
+          "nodeLineageTag": "b1e16cc9-4d00-4c87-85e6-b6102111c2bb",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 404.5
+          },
+          "nodeIndex": "products",
+          "nodeLineageTag": "76e6a1b7-d563-4e09-8be3-888d79e6cba2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 598.39997863769531,
+            "y": 454.5
+          },
+          "nodeIndex": "stores",
+          "nodeLineageTag": "8b93c921-a7a3-4d04-bffc-c7534a1d3888",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1222.5999984741211,
+            "y": 250.25
+          },
+          "nodeIndex": "geographies",
+          "nodeLineageTag": "7d5c1b6d-4eb7-4270-838a-0602162ea1d2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

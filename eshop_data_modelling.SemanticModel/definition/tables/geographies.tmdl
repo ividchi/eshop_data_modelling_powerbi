@@ -1,0 +1,61 @@
+table geographies
+	lineageTag: 7d5c1b6d-4eb7-4270-838a-0602162ea1d2
+
+	column geography_country
+		dataType: string
+		lineageTag: 436d321b-32a0-49b9-8acb-50a0e8de232c
+		summarizeBy: none
+		sourceColumn: geography_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_state
+		dataType: string
+		lineageTag: 5df737c2-a3fa-4834-94d1-c19660eb0f88
+		summarizeBy: none
+		sourceColumn: geography_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_city
+		dataType: string
+		lineageTag: cf79feb2-6352-4509-82a2-48b1ba5e81b7
+		summarizeBy: none
+		sourceColumn: geography_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_population
+		dataType: int64
+		formatString: 0
+		lineageTag: 38730129-581f-4aef-955b-91f1fc3c24a0
+		summarizeBy: sum
+		sourceColumn: geography_population
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'geography_country Hierarchy'
+		lineageTag: 99760ce5-d728-4566-a80f-28cd1971f168
+
+		level geography_country
+			lineageTag: 8987b5b7-2d36-485a-88f0-f9ececc611f4
+			column: geography_country
+
+		level geography_state
+			lineageTag: 770ac253-ce5b-4955-8fd6-4ea57bc2185d
+			column: geography_state
+
+		level geography_city
+			lineageTag: b8354795-1b9b-4cef-a12a-e86c98ae1e7c
+			column: geography_city
+
+	partition geographies = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\cross\powerBI_Projects\geographies.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"geography_country", type text}, {"geography_state", type text}, {"geography_city", type text}, {"geography_population", Int64.Type}})
+				in
+				  #"Changed column type"
+

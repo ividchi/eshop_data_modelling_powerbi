@@ -1,0 +1,66 @@
+table stores
+	lineageTag: 8b93c921-a7a3-4d04-bffc-c7534a1d3888
+
+	measure oldest_store_open_date = MIN(stores[store_open_date])
+		formatString: General Date
+		lineageTag: 58bdb468-5005-4091-b2e2-0bb18ae7e4f2
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d29eafc8-2b3b-45f8-813f-3066a1f568cb
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 98c1dfd1-811b-4267-9ebf-1122852ca6a7
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 75f2c2f3-456a-4a4b-b370-11c227996328
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a227d34-0532-45f5-82cf-83fa948b6649
+		summarizeBy: none
+		sourceColumn: store_open_date
+
+		variation Variation
+			isDefault
+			relationship: df64dd67-3d76-48dc-a981-2722db241708
+			defaultHierarchy: LocalDateTable_678700c7-41a3-4b9c-a86e-7803053e7b72.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_location
+		dataType: string
+		lineageTag: 29587099-5836-4a5e-ab1f-aa36178c1f9e
+		summarizeBy: none
+		sourceColumn: store_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\cross\powerBI_Projects\stores.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"store_id", Int64.Type}, {"store_name", type text}, {"store_type", type text}, {"store_open_date", type date}, {"store_location", type text}})
+				in
+				  #"Changed column type"
+
