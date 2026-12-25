@@ -4,7 +4,7 @@ An end-to-end Power BI project for a multi-store e-commerce business. It combine
 
 <!-- If this was a course or guided project, add one line here crediting the source. -->
 
-![CEO Dashboard](docs/ceo_dashboard.pgn)
+![CEO Dashboard](files/ceo_dashboard.png)
 
 
 ## Project Overview
@@ -95,7 +95,7 @@ A one-page summary for executives:
 - **Session Durations by Store:** total session time by nearest store
 - **Population Drilldown:** population by country (Canada, USA and Mexico)
 
-![CEO Dashboard](files/ceo_dashboard.pgn)
+![CEO Dashboard](files/ceo_dashboard.png)
 
 ---
 
